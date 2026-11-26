@@ -114,7 +114,7 @@ La lógica de formato de precios estaba duplicada en los componentes `CryptoCard
 
 La aplicación está publicada en Vercel:
 
-**https://pulso-abierto-react.vercel.app**
+**https://pulso-abierto-react-ten.vercel.app**
 
 El proyecto utiliza integración con GitHub para mantener el despliegue actualizado a partir de los cambios enviados al repositorio.
 
