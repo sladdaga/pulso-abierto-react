@@ -1,10 +1,10 @@
-GITm# Pulso Abierto
+# Pulso Abierto
 
 Aplicación web desarrollada con React, TypeScript y Vite para consultar cotizaciones de criptomonedas, filtrar resultados, visualizar información detallada y administrar una lista de monedas favoritas.
 
 La aplicación permite consultar Bitcoin, Ethereum y Solana mediante la API de CoinGecko.
 
-**Aplicación publicada:** https://pulso-abierto-react.vercel.app
+**Aplicación publicada:** https://pulso-abierto-react-ten.vercel.app/
 
 ## Tecnologías utilizadas
 
@@ -94,15 +94,21 @@ Vite mostrará la dirección local para comprobar la versión generada.
 
 ## Mejora de mantenibilidad
 
-Durante la revisión final se identificó una duplicación en la lógica de formato de precios, presente en los componentes `CryptoCard` y `CryptoDetailPage`.
+### Problema identificado
 
-Para mejorar la mantenibilidad, se creó la utilidad reutilizable:
+La lógica de formato de precios estaba duplicada en los componentes `CryptoCard` y `CryptoDetailPage`, lo que dificultaba mantenerla y cambiarla en un solo lugar.
 
-`src/utils/formatCurrency.ts`
+### Cambio realizado
 
-Esta función centraliza el formato monetario mediante `Intl.NumberFormat`, evitando repetir lógica y facilitando futuros cambios.
+- Se creó la utilidad reutilizable `src/utils/formatCurrency.ts`, que centraliza el formato monetario mediante `Intl.NumberFormat`.
+- Ambos componentes pasaron a importar esa función en lugar de repetir la lógica.
+- Al revisar el resultado se corrigió una ruta de importación errónea en `CryptoCard` (`../utis/formatCurrency` en lugar de `../utils/formatCurrency`), que impedía compilar.
 
-Luego de la modificación se verificó que el proyecto compilara correctamente y que las pruebas automatizadas continuaran aprobándose.
+### Verificación de que no hubo regresiones
+
+- `npm run build`: TypeScript y Vite compilan sin errores.
+- `npm run test:run`: las 15 pruebas automatizadas se aprueban.
+- `npm run lint`: ESLint no reporta problemas.
 
 ## Despliegue
 
@@ -113,3 +119,5 @@ La aplicación está publicada en Vercel:
 El proyecto utiliza integración con GitHub para mantener el despliegue actualizado a partir de los cambios enviados al repositorio.
 
 ## Variables de entorno
+
+El proyecto no requiere variables de entorno: la API pública de CoinGecko se consulta sin clave.
